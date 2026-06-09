@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Voting - Pemilihan Ketua Himpunan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>E-VOTING</h1>
+                <p>Sistem Pemilihan Ketua Himpunan</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Login/Verification -->
+            <div id="step1" class="step active">
+                <div class="step-container">
+                    <h2>Verifikasi Pemilih</h2>
+                    <p>Masukkan NIM Anda untuk memulai voting</p>
+                    
+                    <form id="verifyForm" class="form">
+                        <div class="form-group">
+                            <label for="nim">NIM:</label>
+                            <input type="text" id="nim" name="nim" placeholder="Masukkan NIM Anda" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Lanjutkan</button>
+                    </form>
+                    
+                    <div id="verifyMessage" class="message"></div>
+                </div>
+            </div>
+
+            <!-- Step 2: Voting -->
+            <div id="step2" class="step hidden">
+                <div class="step-container">
+                    <h2>Pilih Calon Ketua Himpunan</h2>
+                    <p>Anda akan memilih satu calon. Pilihan ini tidak dapat diubah setelah Anda submit.</p>
+                    
+                    <div id="candidatesContainer" class="candidates-grid">
+                        <!-- Candidates will be loaded here -->
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="goBackToVerify()">Kembali</button>
+                        <button type="button" class="btn btn-primary" id="submitVoteBtn" onclick="submitVote()" disabled>
+                            Submit Suara
+                        </button>
+                    </div>
+                    
+                    <div id="voteMessage" class="message"></div>
+                </div>
+            </div>
+
+            <!-- Step 3: Success -->
+            <div id="step3" class="step hidden">
+                <div class="step-container success-container">
+                    <div class="success-icon">✓</div>
+                    <h2>Voting Berhasil!</h2>
+                    <p id="successMessage"></p>
+                    <p class="note">Terima kasih telah berpartisipasi dalam pemilihan ini.</p>
+                    
+                    <div class="button-group">
+                        <a href="/" class="btn btn-primary">Kembali ke Beranda</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation Links -->
+        <footer class="footer">
+            <nav class="footer-nav">
+                <a href="/">Voting</a>
+                <a href="/admin">Admin Panel</a>
+                <a href="/results">Hasil Voting</a>
+            </nav>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

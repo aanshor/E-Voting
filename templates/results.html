@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Voting - E-Voting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>HASIL VOTING</h1>
+                <p>Hasil Real-time Pemilihan Ketua Himpunan</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="results-container full-width">
+                <h2>Perolehan Suara</h2>
+                <div id="resultsChart" class="results-chart">
+                    <!-- Results will be loaded here -->
+                </div>
+                
+                <div class="results-table-section">
+                    <h3>Detail Perolehan Suara</h3>
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Posisi</th>
+                                <th>Nomor Urut</th>
+                                <th>Nama Calon</th>
+                                <th>Jumlah Suara</th>
+                                <th>Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <tr><td colspan="5">Memuat data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="auto-refresh-note">
+                    <p>Halaman akan diperbarui setiap 5 detik</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation Links -->
+        <footer class="footer">
+            <nav class="footer-nav">
+                <a href="/">Voting</a>
+                <a href="/admin">Admin Panel</a>
+                <a href="/results">Hasil Voting</a>
+            </nav>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+</body>
+</html>

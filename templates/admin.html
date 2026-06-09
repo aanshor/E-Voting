@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - E-Voting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>E-VOTING ADMIN PANEL</h1>
+                <p>Panel Administrasi Sistem Pemilihan</p>
+            </div>
+            <div class="admin-header-right" id="adminHeaderRight"></div>
+        </header>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="admin-section active">
+            <div class="login-container">
+                <h2>Login Admin</h2>
+                <form id="loginForm" class="form">
+                    <div class="form-group">
+                        <label for="adminUsername">Username:</label>
+                        <input type="text" id="adminUsername" name="username" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password:</label>
+                        <input type="password" id="adminPassword" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div id="loginMessage" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="admin-section hidden">
+            <!-- Sidebar Navigation -->
+            <aside class="admin-sidebar">
+                <nav class="admin-nav">
+                    <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+                    <button class="nav-btn" data-tab="candidates">Kelola Calon</button>
+                    <button class="nav-btn" data-tab="voters">Kelola Pemilih</button>
+                    <button class="nav-btn" data-tab="results">Hasil Voting</button>
+                    <button class="nav-btn" data-tab="settings">Pengaturan</button>
+                    <button class="nav-btn logout-btn" onclick="adminLogout()">Logout</button>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="admin-main">
+                <!-- Dashboard Tab -->
+                <div id="dashboardTab" class="admin-tab active">
+                    <h2>Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Pemilih</h3>
+                            <p class="stat-number" id="statTotalVoters">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Sudah Voting</h3>
+                            <p class="stat-number" id="statTotalVoted">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Belum Voting</h3>
+                            <p class="stat-number" id="statNotVoted">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Calon</h3>
+                            <p class="stat-number" id="statTotalCandidates">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Persentase Voting</h3>
+                            <p class="stat-number" id="statPercentage">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidates Tab -->
+                <div id="candidatesTab" class="admin-tab hidden">
+                    <h2>Kelola Calon Ketua</h2>
+                    
+                    <div class="form-section">
+                        <h3>Tambah Calon Baru</h3>
+                        <form id="addCandidateForm" class="form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="candidateNumber">Nomor Urut:</label>
+                                    <input type="number" id="candidateNumber" placeholder="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="candidateName">Nama:</label>
+                                    <input type="text" id="candidateName" placeholder="Nama calon" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="candidateDescription">Deskripsi/Visi Misi:</label>
+                                <textarea id="candidateDescription" placeholder="Deskripsi calon" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Tambah Calon</button>
+                        </form>
+                        <div id="addCandidateMessage" class="message"></div>
+                    </div>
+
+                    <div class="table-section">
+                        <h3>Daftar Calon</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nomor Urut</th>
+                                    <th>Nama</th>
+                                    <th>Suara</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidatesTableBody">
+                                <tr><td colspan="5">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Voters Tab -->
+                <div id="votersTab" class="admin-tab hidden">
+                    <h2>Kelola Pemilih</h2>
+                    
+                    <div class="form-section">
+                        <h3>Tambah Pemilih Baru</h3>
+                        <form id="addVoterForm" class="form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="voterNim">NIM:</label>
+                                    <input type="text" id="voterNim" placeholder="NIM pemilih" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="voterName">Nama:</label>
+                                    <input type="text" id="voterName" placeholder="Nama pemilih" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Tambah Pemilih</button>
+                        </form>
+                        <div id="addVoterMessage" class="message"></div>
+                    </div>
+
+                    <div class="table-section">
+                        <h3>Daftar Pemilih</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>NIM</th>
+                                    <th>Nama</th>
+                                    <th>Status Voting</th>
+                                    <th>Waktu Voting</th>
+                                    <th>Pilihan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="votersTableBody">
+                                <tr><td colspan="6">Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Results Tab -->
+                <div id="resultsTab" class="admin-tab hidden">
+                    <h2>Hasil Voting</h2>
+                    <div id="resultsContainer" class="results-container">
+                        <!-- Results will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settingsTab" class="admin-tab hidden">
+                    <h2>Pengaturan</h2>
+                    <div class="settings-section">
+                        <h3>Aksi Berbahaya</h3>
+                        <p class="warning">Tindakan berikut tidak dapat dibatalkan. Lakukan dengan hati-hati!</p>
+                        <button type="button" class="btn btn-danger" onclick="confirmReset()">
+                            Reset Semua Voting
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Navigation Links -->
+        <footer class="footer">
+            <nav class="footer-nav">
+                <a href="/">Voting</a>
+                <a href="/admin">Admin Panel</a>
+                <a href="/results">Hasil Voting</a>
+            </nav>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
